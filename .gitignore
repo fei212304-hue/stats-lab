@@ -1,0 +1,33 @@
+# ===== 虚拟环境 =====
+# 600MB+ 的编译产物，和操作系统/CPU 绑定，换机器必须重建，绝不能进仓库
+.venv/
+venv/
+env/
+
+# ===== 安装日志与失败残留 =====
+_logs/
+_broken/
+*.log
+
+# ===== Python 缓存 =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ===== Jupyter =====
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 临时输出 =====
+# 图表和 CSV 是脚本产物，可随时重新生成；如想保留版本历史可注释掉下面两行
+# *.png
+# *.csv

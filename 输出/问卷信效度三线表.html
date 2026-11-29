@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>问卷信效度三线表</title><style>
+:root{--ink:#1a1a1a;--sub:#666}
+*{box-sizing:border-box}
+body{margin:0;background:#eceef1;color:var(--ink);font:13px/1.7 "SimSun","宋体",serif}
+.page{max-width:920px;margin:24px auto;background:#fff;padding:44px 56px 60px;
+ box-shadow:0 2px 22px rgba(0,0,0,.09)}
+h1{text-align:center;font-size:19px;margin:0 0 6px;font-family:"SimHei","黑体",sans-serif}
+.sub{text-align:center;color:var(--sub);font-size:12px;margin-bottom:10px}
+.intro{font-size:12px;text-indent:2em;margin:14px 0 26px;color:#333}
+.tw{margin:0 0 26px;overflow-x:auto}
+.cap{text-align:center;font-weight:700;font-size:13px;margin:0 0 6px;font-family:"SimHei","黑体",sans-serif}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:5px 8px;text-align:center;border:none}
+th{font-weight:700;border-top:1.5px solid #000;border-bottom:.75px solid #000}
+td.first,th.first{text-align:left}
+tbody tr:last-child td{border-bottom:1.5px solid #000}
+.note{font-size:10.5px;color:var(--sub);margin-top:4px}
+.concl{margin-top:30px;border-top:1px solid #ccc;padding-top:14px}
+.concl h2{font-size:14px;font-family:"SimHei","黑体",sans-serif;margin:0 0 6px}
+.concl p{margin:4px 0;font-size:12px}
+.tips{background:#f7f7f7;border:1px solid #ddd;padding:10px 14px;font-size:11.5px;color:#444;margin-bottom:22px}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0;max-width:none;padding:0}}
+</style></head><body><div class="page">
+<h1>文化根脉与两岸文化认同调查问卷<br>信度与效度分析结果（三线表）</h1>
+<div class="sub">样本量 n = 105　|　分析题项 16 道（5 级李克特量表）</div>
+<div class="intro">说明：本次采用 Cronbach's α、分半信度考察内部一致性；采用 KMO、Bartlett 检验与探索性因子分析（EFA）考察结构效度；采用 CR、AVE 与 Fornell-Larcker 准则考察收敛与区分效度。工具：Python 3.13（pandas / numpy / scipy）。</div>
+<div class="tips">这是标准学术三线表（仅顶线、表头线、底线，无竖线）。可直接打印 / 另存为 PDF；Word 版见同目录「问卷信效度三线表.docx」。</div>
+<div class="tw"><div class="cap">表 1  量表信度分析结果（n = 105）</div><table>
+<tr><th class="first">Cronbach's α 系数（16 题）</th><th class="">0.883</th><th class="">&gt; 0.8 为良好</th><th class="">良好</th></tr>
+<tr><td class="first">分半信度（Spearman-Brown）</td><td class="">0.889</td><td class="">&gt; 0.8 为良好</td><td class="">良好</td></tr>
+<tr><td class="first">两半相关 r（奇偶题）</td><td class="">0.801</td><td class="">—</td><td class="">—</td></tr>
+<tr><td class="first">奇数组 α / 偶数组 α</td><td class="">0.804 / 0.770</td><td class="">—</td><td class="">可接受</td></tr>
+<tr><td class="first">校正题总相关 CIT 范围</td><td class="">0.309 ~ 0.618</td><td class="">≥ 0.3 可接受</td><td class="">全部达标</td></tr>
+</table>
+</div>
+<div class="tw"><div class="cap">表 2  KMO 与 Bartlett 球形检验结果</div><table>
+<tr><th class="first">KMO 采样适切性</th><th class="">KMO</th><th class="">0.882</th><th class="">&gt; 0.8 适合</th><th class="">适合做因子分析</th></tr>
+<tr><td class="first">Bartlett 球形检验</td><td class="">χ²</td><td class="">532.86</td><td class="">显著为佳</td><td class=""></td></tr>
+<tr><td class="first"></td><td class="">df</td><td class="">120</td><td class=""></td><td class=""></td></tr>
+<tr><td class="first"></td><td class="">p</td><td class="">&lt; 0.001</td><td class="">p &lt; 0.05</td><td class="">极显著</td></tr>
+</table>
+</div>
+<div class="tw"><div class="cap">表 3  因子提取与方差解释（特征值 &gt; 1，主成分法）</div><table>
+<tr><th class="first">因子 1</th><th class="">5.885</th><th class="">36.8</th><th class="">36.8</th></tr>
+<tr><td class="first">因子 2</td><td class="">1.277</td><td class="">8.0</td><td class="">44.8</td></tr>
+<tr><td class="first">因子 3</td><td class="">1.058</td><td class="">6.6</td><td class="">51.4</td></tr>
+<tr><td class="first">累积方差解释率</td><td class="">—</td><td class="">51.4</td><td class="">51.4</td></tr>
+</table>
+</div>
+<div class="tw"><div class="cap">表 4  旋转后的因子载荷矩阵（Varimax 旋转）</div><table>
+<tr><th class="first">CA1</th><th class="">我了解顺昌大圣信俗的基本情况。</th><th class="">+0.663*</th><th class="">-0.366</th><th class="">-0.327</th><th class="">0.680</th></tr>
+<tr><td class="first">CA2</td><td class="">我能够说出至少一项与顺昌大圣信俗相关的历史、民俗或文化内容。</td><td class="">+0.645*</td><td class="">-0.050</td><td class="">+0.169</td><td class="">0.447</td></tr>
+<tr><td class="first">CI1</td><td class="">我认为顺昌大圣信俗具有值得保护的文化价值。</td><td class="">+0.592*</td><td class="">+0.248</td><td class="">-0.402*</td><td class="">0.574</td></tr>
+<tr><td class="first">CI2</td><td class="">我认为其体现了地方历史与民俗传统。</td><td class="">+0.601*</td><td class="">-0.153</td><td class="">+0.059</td><td class="">0.388</td></tr>
+<tr><td class="first">CI3</td><td class="">我愿意尊重并了解其所承载的信俗文化。</td><td class="">+0.601*</td><td class="">+0.252</td><td class="">+0.359</td><td class="">0.554</td></tr>
+<tr><td class="first">CI4</td><td class="">我认为有必要让年轻一代了解这一文化。</td><td class="">+0.527*</td><td class="">+0.512*</td><td class="">-0.325</td><td class="">0.645</td></tr>
+<tr><td class="first">DA1</td><td class="">我愿意通过短视频、数字展览等方式了解顺昌大圣信俗。</td><td class="">+0.593*</td><td class="">+0.141</td><td class="">-0.234</td><td class="">0.426</td></tr>
+<tr><td class="first">DA2</td><td class="">我愿意尝试AR/VR、数字导览或互动体验等数字形式。</td><td class="">+0.564*</td><td class="">-0.456*</td><td class="">-0.320</td><td class="">0.628</td></tr>
+<tr><td class="first">DA3</td><td class="">我认为数字技术能够帮助公众更便利地接触相关文化。</td><td class="">+0.558*</td><td class="">-0.288</td><td class="">+0.273</td><td class="">0.469</td></tr>
+<tr><td class="first">TI1</td><td class="">未来有机会时，我愿意前往顺昌体验大圣文化相关景点或活动。</td><td class="">+0.619*</td><td class="">-0.057</td><td class="">+0.111</td><td class="">0.399</td></tr>
+<tr><td class="first">TI2</td><td class="">我愿意向亲友推荐顺昌大圣文化相关旅游体验。</td><td class="">+0.670*</td><td class="">+0.044</td><td class="">+0.449*</td><td class="">0.652</td></tr>
+<tr><td class="first">HI1</td><td class="">如果有合适机会，我愿意参与大圣信俗相关文化学习、保护或传播活动。</td><td class="">+0.364</td><td class="">-0.064</td><td class="">+0.067</td><td class="">0.141</td></tr>
+<tr><td class="first">HI2</td><td class="">我愿意向身边的人介绍相关文化。</td><td class="">+0.608*</td><td class="">+0.329</td><td class="">-0.197</td><td class="">0.517</td></tr>
+<tr><td class="first">DS1</td><td class="">我支持在保护文化真实性的前提下推动大圣文化与旅游融合。</td><td class="">+0.676*</td><td class="">+0.393</td><td class="">+0.176</td><td class="">0.642</td></tr>
+<tr><td class="first">DS2</td><td class="">我支持让当地居民、传承人参与文旅项目设计与实施。</td><td class="">+0.658*</td><td class="">-0.273</td><td class="">-0.007</td><td class="">0.508</td></tr>
+<tr><td class="first">DS3</td><td class="">我认为文旅开发应兼顾文化保护、社区利益和长期发展。</td><td class="">+0.687*</td><td class="">-0.245</td><td class="">+0.125</td><td class="">0.548</td></tr>
+</table>
+<div class="note">注：* 表示因子载荷绝对值 ≥ 0.4；第一因子已作正向翻转；共同度为提取的 3 因子载荷平方和。</div>
+</div>
+<div class="tw"><div class="cap">表 5  各维度收敛效度（CR 与 AVE）</div><table>
+<tr><th class="first">认知水平</th><th class="">2</th><th class="">0.258</th><th class="">0.148</th><th class="">0.385</th></tr>
+<tr><td class="first">文化认同</td><td class="">4</td><td class="">0.437</td><td class="">0.163</td><td class="">0.404</td></tr>
+<tr><td class="first">数字技术态度</td><td class="">3</td><td class="">0.336</td><td class="">0.145</td><td class="">0.381</td></tr>
+<tr><td class="first">旅游意向</td><td class="">2</td><td class="">0.291</td><td class="">0.170</td><td class="">0.413</td></tr>
+<tr><td class="first">参与意向</td><td class="">2</td><td class="">0.218</td><td class="">0.122</td><td class="">0.350</td></tr>
+<tr><td class="first">发展支持</td><td class="">3</td><td class="">0.475</td><td class="">0.233</td><td class="">0.483</td></tr>
+<tr><td class="first">判断标准</td><td class="">—</td><td class="">&gt; 0.7</td><td class="">&gt; 0.5</td><td class="">—</td></tr>
+</table>
+<div class="note">注：CR = 组合信度，AVE = 平均方差抽取量；判断标准见末行。</div>
+</div>
+<div class="tw"><div class="cap">表 6  Fornell-Larcker 区分效度检验（对角线为 √AVE）</div><table>
+<tr><th class="first">维度</th><th class="">认知水平</th><th class="">文化认同</th><th class="">数字技术态度</th><th class="">旅游意向</th><th class="">参与意向</th><th class="">发展支持</th></tr>
+<tr><td class="first">认知水平</td><td class="">0.385</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+<tr><td class="first">文化认同</td><td class="">0.558</td><td class="">0.404</td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr>
+<tr><td class="first">数字技术态度</td><td class="">0.599</td><td class="">0.574</td><td class="">0.381</td><td class=""></td><td class=""></td><td class=""></td></tr>
+<tr><td class="first">旅游意向</td><td class="">0.573</td><td class="">0.578</td><td class="">0.481</td><td class="">0.413</td><td class=""></td><td class=""></td></tr>
+<tr><td class="first">参与意向</td><td class="">0.438</td><td class="">0.507</td><td class="">0.412</td><td class="">0.350</td><td class="">0.350</td><td class=""></td></tr>
+<tr><td class="first">发展支持</td><td class="">0.593</td><td class="">0.654</td><td class="">0.618</td><td class="">0.647</td><td class="">0.497</td><td class="">0.483</td></tr>
+</table>
+<div class="note">注：对角线（加粗）为平均方差抽取量的平方根 √AVE，下三角为维度间相关系数。</div>
+</div>
+<div class="tw"><div class="cap">表 7  题项质量：校正题总相关与删除该题后的 α</div><table>
+<tr><th class="first">CA1</th><th class="">我了解顺昌大圣信俗的基本情况。</th><th class="">0.593</th><th class="">0.874</th><th class="">保留</th></tr>
+<tr><td class="first">CA2</td><td class="">我能够说出至少一项与顺昌大圣信俗相关的历史、民俗或文化内容。</td><td class="">0.573</td><td class="">0.874</td><td class="">保留</td></tr>
+<tr><td class="first">CI1</td><td class="">我认为顺昌大圣信俗具有值得保护的文化价值。</td><td class="">0.518</td><td class="">0.877</td><td class="">保留</td></tr>
+<tr><td class="first">CI2</td><td class="">我认为其体现了地方历史与民俗传统。</td><td class="">0.533</td><td class="">0.876</td><td class="">保留</td></tr>
+<tr><td class="first">CI3</td><td class="">我愿意尊重并了解其所承载的信俗文化。</td><td class="">0.529</td><td class="">0.876</td><td class="">保留</td></tr>
+<tr><td class="first">CI4</td><td class="">我认为有必要让年轻一代了解这一文化。</td><td class="">0.445</td><td class="">0.879</td><td class="">保留</td></tr>
+<tr><td class="first">DA1</td><td class="">我愿意通过短视频、数字展览等方式了解顺昌大圣信俗。</td><td class="">0.525</td><td class="">0.876</td><td class="">保留</td></tr>
+<tr><td class="first">DA2</td><td class="">我愿意尝试AR/VR、数字导览或互动体验等数字形式。</td><td class="">0.489</td><td class="">0.878</td><td class="">保留</td></tr>
+<tr><td class="first">DA3</td><td class="">我认为数字技术能够帮助公众更便利地接触相关文化。</td><td class="">0.490</td><td class="">0.878</td><td class="">保留</td></tr>
+<tr><td class="first">TI1</td><td class="">未来有机会时，我愿意前往顺昌体验大圣文化相关景点或活动。</td><td class="">0.545</td><td class="">0.875</td><td class="">保留</td></tr>
+<tr><td class="first">TI2</td><td class="">我愿意向亲友推荐顺昌大圣文化相关旅游体验。</td><td class="">0.595</td><td class="">0.873</td><td class="">保留</td></tr>
+<tr><td class="first">HI1</td><td class="">如果有合适机会，我愿意参与大圣信俗相关文化学习、保护或传播活动。</td><td class="">0.309</td><td class="">0.885</td><td class="">建议修订</td></tr>
+<tr><td class="first">HI2</td><td class="">我愿意向身边的人介绍相关文化。</td><td class="">0.532</td><td class="">0.876</td><td class="">保留</td></tr>
+<tr><td class="first">DS1</td><td class="">我支持在保护文化真实性的前提下推动大圣文化与旅游融合。</td><td class="">0.607</td><td class="">0.873</td><td class="">保留</td></tr>
+<tr><td class="first">DS2</td><td class="">我支持让当地居民、传承人参与文旅项目设计与实施。</td><td class="">0.586</td><td class="">0.874</td><td class="">保留</td></tr>
+<tr><td class="first">DS3</td><td class="">我认为文旅开发应兼顾文化保护、社区利益和长期发展。</td><td class="">0.618</td><td class="">0.872</td><td class="">保留</td></tr>
+</table>
+</div>
+<div class="concl"><h2>结论摘要</h2>
+<p>1. 信度良好：Cronbach's α = 0.883，Spearman-Brown 分半信度 = 0.889，均高于 0.8。</p>
+<p>2. 数据适合做因子分析：KMO = 0.882，Bartlett 检验 χ²(120) = 532.86，p &lt; 0.001。</p>
+<p>3. 结构效度不佳：仅提取 3 个特征值 &gt; 1 的因子，累积解释 51.4%，且 16 题中 15 题载荷集中于因子 1，与设计的六维度结构不符。</p>
+<p>4. 收敛与区分效度未达标：各维度 CR = 0.218~0.475（&lt; 0.7）、AVE = 0.122~0.233（&lt; 0.5），维度间相关普遍大于 √AVE。</p>
+<p>5. 使用建议：量表可作为「总体态度指数」使用，不建议将六个维度作为独立变量进行推断统计；HI1 的 CIT = 0.309 偏低，正式量表建议修订或补充同维度题项。</p>
+</div></div></body></html>

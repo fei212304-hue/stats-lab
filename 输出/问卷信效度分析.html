@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>问卷信度效度分析</title>
+<style>
+:root{--ink:#16232e;--sub:#5b6b7a;--line:#e3e8ee;--bg:#f6f8fa;--brand:#1c4b5f;--gold:#a8814a;
+--red:#b3413c;--amber:#b8860b;--green:#3f7d52;}
+*{box-sizing:border-box}body{margin:0;background:#eceff3;color:var(--ink);
+font:14px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}
+.page{max-width:1000px;margin:24px auto;background:#fff;padding:48px 60px 60px;box-shadow:0 2px 24px rgba(20,35,50,.08)}
+h1{font-size:25px;margin:0 0 4px}h2{font-size:18px;color:var(--brand);border-bottom:2px solid var(--brand);
+padding-bottom:7px;margin:36px 0 8px}h3{font-size:14.5px;margin:20px 0 6px}
+p{margin:8px 0}.lead{color:var(--sub);font-size:13px}
+.masthead{border-left:4px solid var(--gold);padding-left:15px;margin-bottom:20px}
+.meta{color:var(--sub);font-size:12px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:9px 0}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right}
+th{background:#f2f5f8;color:var(--brand);font-weight:600;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;text-align:center}
+.kpi .v{font-size:20px;font-weight:700;color:var(--brand)}.kpi .l{font-size:11px;color:var(--sub)}
+.callout{border-left:3px solid var(--amber);background:#fdf8ec;padding:11px 14px;margin:14px 0;font-size:12.8px}
+.callout.bad{border-color:var(--red);background:#fdf1f0}
+.callout.ok{border-color:var(--green);background:#edf5ef}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#e8eef2;color:var(--brand)}
+.tag.ok{background:#e6f2e9;color:var(--green)}.tag.bad{background:#fbe9e8;color:var(--red)}
+.tag.warn{background:#fbf2df;color:var(--amber)}
+.hm td{text-align:center;font-size:11px}.hm th{text-align:center;font-size:10.5px}
+ul{margin:8px 0 8px 20px;padding:0}li{margin:5px 0}
+.foot{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--sub)}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0;max-width:none;padding:20px 26px}}
+</style></head><body><div class="page">
+<div class="masthead"><h1>文化根脉与两岸文化认同调查问卷<br><span style="font-size:16px;font-weight:500;color:var(--sub)">信度与效度分析</span></h1>
+<div class="meta">样本 n=105 · 分析题项 16 道（5 级李克特量表）· 生成于 2026-11-16 21:06</div></div>
+<div class="kpis">
+<div class="kpi"><div class="v">0.883</div><div class="l">Cronbach's α<br>内部一致性信度</div></div>
+<div class="kpi"><div class="v">0.889</div><div class="l">分半信度<br>Spearman-Brown</div></div>
+<div class="kpi"><div class="v">0.882</div><div class="l">KMO<br>采样适切性</div></div>
+<div class="kpi"><div class="v">51.4%</div><div class="l">累积方差解释率<br>（3 因子）</div></div>
+</div><h2>一、信度分析</h2>
+<p>信度衡量量表测量结果的一致性/稳定性。本次采用内部一致性信度（Cronbach's α）、分半信度与校正题总相关三种指标。</p>
+<h3>1.1 整体信度</h3>
+<table><tr><th>指标</th><th>数值</th><th>判断标准</th><th>评价</th></tr>
+<tr><td>Cronbach's α（16 题）</td><td><b>0.883</b></td><td>&gt;0.8 良好；0.7—0.8 可接受；&lt;0.6 较低</td><td><span class="tag ok">良好</span></td></tr>
+<tr><td>分半相关（奇偶题）</td><td>0.801</td><td>两半题得分相关</td><td>—</td></tr>
+<tr><td>Spearman-Brown 校正分半信度</td><td><b>0.889</b></td><td>&gt;0.8 良好</td><td><span class="tag ok">良好</span></td></tr>
+<tr><td>奇数组 α（9 题）</td><td>0.804</td><td>—</td><td>可接受</td></tr>
+<tr><td>偶数组 α（7 题）</td><td>0.770</td><td>—</td><td>可接受</td></tr>
+</table>
+<p class="lead">整体信度良好，量与奇偶两半的结果一致，说明量表作为<b>一个总体态度指标</b>是稳定的。</p>
+
+<h3>1.2 题项质量：校正题总相关（CIT）与「删除该题后的 α」</h3>
+<p class="lead">CIT = 该题与「其余 15 题总分」的相关，通常 ≥0.3 为可接受、≥0.4 为良好。
+「α-if-deleted」若明显高于整体 α，说明该题在拉低量表一致性。</p>
+<table><tr><th>题号</th><th>题目</th><th>CIT</th><th>删除后 α</th><th>提示</th></tr><tr><td>CA1</td><td style="text-align:left">我了解顺昌大圣信俗的基本情况。</td><td>+0.593</td><td>0.8735</td><td><span class="tag ok">良好</span></td></tr><tr><td>CA2</td><td style="text-align:left">我能够说出至少一项与顺昌大圣信俗相关的历史、民俗或文化内容。</td><td>+0.573</td><td>0.8743</td><td><span class="tag ok">良好</span></td></tr><tr><td>CI1</td><td style="text-align:left">我认为顺昌大圣信俗具有值得保护的文化价值。</td><td>+0.518</td><td>0.8766</td><td><span class="tag ok">良好</span></td></tr><tr><td>CI2</td><td style="text-align:left">我认为其体现了地方历史与民俗传统。</td><td>+0.533</td><td>0.8759</td><td><span class="tag ok">良好</span></td></tr><tr><td>CI3</td><td style="text-align:left">我愿意尊重并了解其所承载的信俗文化。</td><td>+0.529</td><td>0.8762</td><td><span class="tag ok">良好</span></td></tr><tr><td>CI4</td><td style="text-align:left">我认为有必要让年轻一代了解这一文化。</td><td>+0.445</td><td>0.8795</td><td><span class="tag ok">良好</span></td></tr><tr><td>DA1</td><td style="text-align:left">我愿意通过短视频、数字展览等方式了解顺昌大圣信俗。</td><td>+0.525</td><td>0.8763</td><td><span class="tag ok">良好</span></td></tr><tr><td>DA2</td><td style="text-align:left">我愿意尝试AR/VR、数字导览或互动体验等数字形式。</td><td>+0.489</td><td>0.8778</td><td><span class="tag ok">良好</span></td></tr><tr><td>DA3</td><td style="text-align:left">我认为数字技术能够帮助公众更便利地接触相关文化。</td><td>+0.490</td><td>0.8778</td><td><span class="tag ok">良好</span></td></tr><tr><td>TI1</td><td style="text-align:left">未来有机会时，我愿意前往顺昌体验大圣文化相关景点或活动。</td><td>+0.545</td><td>0.8755</td><td><span class="tag ok">良好</span></td></tr><tr><td>TI2</td><td style="text-align:left">我愿意向亲友推荐顺昌大圣文化相关旅游体验。</td><td>+0.595</td><td>0.8734</td><td><span class="tag ok">良好</span></td></tr><tr><td>HI1</td><td style="text-align:left">如果有合适机会，我愿意参与大圣信俗相关文化学习、保护或传播活动。</td><td>+0.309</td><td>0.8848</td><td><span class="tag warn">偏低，建议修订</span></td></tr><tr><td>HI2</td><td style="text-align:left">我愿意向身边的人介绍相关文化。</td><td>+0.532</td><td>0.8760</td><td><span class="tag ok">良好</span></td></tr><tr><td>DS1</td><td style="text-align:left">我支持在保护文化真实性的前提下推动大圣文化与旅游融合。</td><td>+0.607</td><td>0.8728</td><td><span class="tag ok">良好</span></td></tr><tr><td>DS2</td><td style="text-align:left">我支持让当地居民、传承人参与文旅项目设计与实施。</td><td>+0.586</td><td>0.8740</td><td><span class="tag ok">良好</span></td></tr><tr><td>DS3</td><td style="text-align:left">我认为文旅开发应兼顾文化保护、社区利益和长期发展。</td><td>+0.618</td><td>0.8724</td><td><span class="tag ok">良好</span></td></tr></table>
+<div class="callout"><b>题项层面的唯一弱点：</b>HI1「如果有合适机会，我愿意参与大圣信俗相关文化学习、保护或传播活动」
+校正题总相关仅 0.309（其余 15 题为 0.445—0.618），且删除它后 α 从 0.883 微升至 0.885。
+说明它与其他题目的一致性偏弱——很可能是「参与意愿」这一题与认知、认同类题目的语义距离较远。
+若做正式量表，建议改写该题或增加同维度的题项；在本次描述性分析中可保留。</div><h2>二、结构效度分析</h2>
+<p>效度衡量量表是否测到了想测的内容。本次有 16 道题但<b>没有外部校标变量</b>，因此只做结构效度：
+先检验数据是否适合做因子分析（KMO / Bartlett），再用探索性因子分析（主成分提取 + 方差最大旋转）考察题目是否聚合成设计中的六个维度。</p>
+
+<h3>2.1 采样适切性检验</h3>
+<table><tr><th>指标</th><th>数值</th><th>判断标准</th><th>结论</th></tr>
+<tr><td>KMO 采样适切性</td><td><b>0.882</b></td><td>&gt;0.9 极佳；&gt;0.8 良好；&lt;0.6 不适合</td><td><span class="tag ok">适合做因子分析</span></td></tr>
+<tr><td>Bartlett 球形检验</td><td>χ²(120) = 532.9，p &lt; 0.001</td><td>p &lt; 0.05 表示变量间存在相关</td><td><span class="tag ok">极显著</span></td></tr>
+</table>
+<p class="lead">两项指标都达标：题目间确实存在足够的相关，数据可以做因子分析。</p>
+
+<h3>2.2 探索性因子分析（EFA）</h3>
+<p>按「特征值 &gt; 1」标准提取因子，共得到 <b>3 个因子</b>，累积方差解释率 <b>51.4%</b>。</p>
+<table><tr><th>因子</th><th>特征值</th><th>方差解释率</th><th>累积</th></tr><tr><td>因子 1</td><td>5.885</td><td>36.8%</td><td>36.8%</td></tr><tr><td>因子 2</td><td>1.277</td><td>8.0%</td><td>44.8%</td></tr><tr><td>因子 3</td><td>1.058</td><td>6.6%</td><td>51.4%</td></tr><tr><td><b>合计</b></td><td>—</td><td><b>51.4%</b></td><td></td></tr></table><h3>2.3 旋转后的因子载荷</h3>
+<p class="lead">载荷绝对值 ≥0.4 表示该题在对应因子上有实质负荷（表中加粗）。为便于阅读，第一因子已翻转符号为正。</p>
+<table><tr><th>题号</th><th>题目</th><th>因子1</th><th>因子2</th><th>因子3</th><th>归属</th></tr><tr><td>CA1</td><td style="text-align:left">我了解顺昌大圣信俗的基本情况。</td><td><b>+0.663</b></td><td>-0.366</td><td>-0.327</td><td>因子1</td></tr><tr><td>CA2</td><td style="text-align:left">我能够说出至少一项与顺昌大圣信俗相关的历史、民俗或文化内容。</td><td><b>+0.645</b></td><td>-0.050</td><td>+0.169</td><td>因子1</td></tr><tr><td>CI1</td><td style="text-align:left">我认为顺昌大圣信俗具有值得保护的文化价值。</td><td><b>+0.592</b></td><td>+0.248</td><td><b>-0.402</b></td><td>因子1</td></tr><tr><td>CI2</td><td style="text-align:left">我认为其体现了地方历史与民俗传统。</td><td><b>+0.601</b></td><td>-0.153</td><td>+0.059</td><td>因子1</td></tr><tr><td>CI3</td><td style="text-align:left">我愿意尊重并了解其所承载的信俗文化。</td><td><b>+0.601</b></td><td>+0.252</td><td>+0.359</td><td>因子1</td></tr><tr><td>CI4</td><td style="text-align:left">我认为有必要让年轻一代了解这一文化。</td><td><b>+0.527</b></td><td><b>+0.512</b></td><td>-0.325</td><td>因子1</td></tr><tr><td>DA1</td><td style="text-align:left">我愿意通过短视频、数字展览等方式了解顺昌大圣信俗。</td><td><b>+0.593</b></td><td>+0.141</td><td>-0.234</td><td>因子1</td></tr><tr><td>DA2</td><td style="text-align:left">我愿意尝试AR/VR、数字导览或互动体验等数字形式。</td><td><b>+0.564</b></td><td><b>-0.456</b></td><td>-0.320</td><td>因子1</td></tr><tr><td>DA3</td><td style="text-align:left">我认为数字技术能够帮助公众更便利地接触相关文化。</td><td><b>+0.558</b></td><td>-0.288</td><td>+0.273</td><td>因子1</td></tr><tr><td>TI1</td><td style="text-align:left">未来有机会时，我愿意前往顺昌体验大圣文化相关景点或活动。</td><td><b>+0.619</b></td><td>-0.057</td><td>+0.111</td><td>因子1</td></tr><tr><td>TI2</td><td style="text-align:left">我愿意向亲友推荐顺昌大圣文化相关旅游体验。</td><td><b>+0.670</b></td><td>+0.044</td><td><b>+0.449</b></td><td>因子1</td></tr><tr><td>HI1</td><td style="text-align:left">如果有合适机会，我愿意参与大圣信俗相关文化学习、保护或传播活动。</td><td>+0.364</td><td>-0.064</td><td>+0.067</td><td>无清晰归属</td></tr><tr><td>HI2</td><td style="text-align:left">我愿意向身边的人介绍相关文化。</td><td><b>+0.608</b></td><td>+0.329</td><td>-0.197</td><td>因子1</td></tr><tr><td>DS1</td><td style="text-align:left">我支持在保护文化真实性的前提下推动大圣文化与旅游融合。</td><td><b>+0.676</b></td><td>+0.393</td><td>+0.176</td><td>因子1</td></tr><tr><td>DS2</td><td style="text-align:left">我支持让当地居民、传承人参与文旅项目设计与实施。</td><td><b>+0.658</b></td><td>-0.273</td><td>-0.007</td><td>因子1</td></tr><tr><td>DS3</td><td style="text-align:left">我认为文旅开发应兼顾文化保护、社区利益和长期发展。</td><td><b>+0.687</b></td><td>-0.245</td><td>+0.125</td><td>因子1</td></tr></table>
+<div class="callout bad"><b>关键发现：量表没有按设计的六个维度聚合。</b>
+第一因子单独解释了 36.8% 的方差，16 题中有 15 题在因子 1 上载荷 ≥0.53（唯一例外是 HI1，0.364）。
+而因子 2、3 只有零星几道题载荷达到 0.4，且符号混杂，没有形成「认知 / 认同 / 数字态度 / 旅游意向 / 参与意向 / 发展支持」中任何一个可辨识的维度。
+换言之，数据支持的是<b>一个总体态度因子</b>，而不是六个相互区分的维度。</div><h2>三、收敛效度与区分效度</h2>
+<p class="lead">若六维度结构成立，则每个维度的组合信度 CR 应 &gt;0.7、平均方差抽取量 AVE 应 &gt;0.5，
+且各维度 AVE 的平方根（√AVE）应大于它与其他维度的相关系数（Fornell-Larcker 准则）。</p>
+<table><tr><th>维度</th><th>题数</th><th>CR</th><th>AVE</th><th>√AVE</th><th>评价</th></tr><tr><td>认知水平</td><td>2</td><td>0.258</td><td>0.148</td><td>0.385</td><td><span class="tag bad">不达标</span></td></tr><tr><td>文化认同</td><td>4</td><td>0.437</td><td>0.163</td><td>0.404</td><td><span class="tag bad">不达标</span></td></tr><tr><td>数字技术态度</td><td>3</td><td>0.336</td><td>0.145</td><td>0.381</td><td><span class="tag bad">不达标</span></td></tr><tr><td>旅游意向</td><td>2</td><td>0.291</td><td>0.170</td><td>0.413</td><td><span class="tag bad">不达标</span></td></tr><tr><td>参与意向</td><td>2</td><td>0.218</td><td>0.122</td><td>0.350</td><td><span class="tag bad">不达标</span></td></tr><tr><td>发展支持</td><td>3</td><td>0.475</td><td>0.233</td><td>0.483</td><td><span class="tag bad">不达标</span></td></tr></table>
+<table class="hm"><tr><th>维度</th><th>认知水平</th><th>文化认同</th><th>数字技术</th><th>旅游意向</th><th>参与意向</th><th>发展支持</th></tr><tr><th style="text-align:right">认知水平</th><td style="background:#e7eef2"><b>0.39</b></td><td style="background:#fbe9e8">0.56</td><td style="background:#fbe9e8">0.60</td><td style="background:#fbe9e8">0.57</td><td style="background:#fbe9e8">0.44</td><td style="background:#fbe9e8">0.59</td></tr><tr><th style="text-align:right">文化认同</th><td style="background:#fbe9e8">0.56</td><td style="background:#e7eef2"><b>0.40</b></td><td style="background:#fbe9e8">0.57</td><td style="background:#fbe9e8">0.58</td><td style="background:#fbe9e8">0.51</td><td style="background:#fbe9e8">0.65</td></tr><tr><th style="text-align:right">数字技术态度</th><td style="background:#fbe9e8">0.60</td><td style="background:#fbe9e8">0.57</td><td style="background:#e7eef2"><b>0.38</b></td><td style="background:#fbe9e8">0.48</td><td style="background:#fbe9e8">0.41</td><td style="background:#fbe9e8">0.62</td></tr><tr><th style="text-align:right">旅游意向</th><td style="background:#fbe9e8">0.57</td><td style="background:#fbe9e8">0.58</td><td style="background:#fbe9e8">0.48</td><td style="background:#e7eef2"><b>0.41</b></td><td style="background:#eef6f0">0.35</td><td style="background:#fbe9e8">0.65</td></tr><tr><th style="text-align:right">参与意向</th><td style="background:#fbe9e8">0.44</td><td style="background:#fbe9e8">0.51</td><td style="background:#fbe9e8">0.41</td><td style="background:#eef6f0">0.35</td><td style="background:#e7eef2"><b>0.35</b></td><td style="background:#fbe9e8">0.50</td></tr><tr><th style="text-align:right">发展支持</th><td style="background:#fbe9e8">0.59</td><td style="background:#fbe9e8">0.65</td><td style="background:#fbe9e8">0.62</td><td style="background:#fbe9e8">0.65</td><td style="background:#fbe9e8">0.50</td><td style="background:#e7eef2"><b>0.48</b></td></tr></table>
+<p class="lead">对角线为 √AVE，非对角线为维度间相关（粉底表示该相关大于对应维度的 √AVE）。
+所有 6 个维度的 AVE（0.122—0.233）都远低于 0.5 门槛，CR（0.218—0.475）也低于 0.7；
+且维度间相关（0.35—0.65）普遍高于 √AVE（0.35—0.48）——<b>收敛效度与区分效度均未达到常用标准</b>。</p><h2>四、结论</h2>
+<ul>
+<li><b>信度良好，可以作为一个总分使用。</b>整体 α=0.883、分半信度 0.890，16 题在测量「对顺昌大圣信俗的总体态度」上是一致的。
+作业中可把 16 题加总/求均作为单一「总体态度得分」。</li>
+<li><b>效度（结构效度）不理想。</b>KMO=0.882、Bartlett 检验极显著，说明数据适合做因子分析；
+但 EFA 只得到一个占主导的总体因子，累积方差解释率 51.4%，设计的六维度结构未被数据支持。</li>
+<li><b>收敛与区分效度不达标。</b>各维度 AVE 0.12—0.23（门槛 0.5）、CR 0.22—0.48（门槛 0.7），
+且维度间相关普遍高于 √AVE，说明六维度之间无法有效区分。</li>
+<li><b>题项层面有一处可改进。</b>HI1 的 CIT=0.309 偏低、删除后 α 略升；若做正式量表建议改写或补充同维度题项。</li>
+</ul>
+<div class="callout bad"><b>使用建议：</b>本次量表适合作为<b>单维度的总体态度指数</b>来描述样本（即报告里「总均分 3.72」的用法），
+<b>不适合把六个维度当作六个独立变量</b>去做分组比较、回归或因果分析——描述统计报告里分组差异不显著、维度内相关≈维度间相关，
+与此处的效度结论一致，三者相互印证。<br>
+如需在不重收数据的前提下改善，最有效的做法是：① 明确按单因子结构报告；② 对 HI1 做措辞修订；③ 在论文局限中说明样本 n=105、
+每题仅 2—4 道且维度效度未达标。</div>
+<div class="foot">统计方法：Cronbach's α、Spearman-Brown 分半信度、校正题总相关、KMO、Bartlett 球形检验、
+主成分提取 + Varimax 旋转探索性因子分析、AVE/CR 与 Fornell-Larcker 准则。工具：Python 3.13 + pandas + numpy + scipy。</div>
+</div></body></html>
