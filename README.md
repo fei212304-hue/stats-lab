@@ -10,16 +10,21 @@
 
 ---
 
-## 一、怎么用（三种方式，任选）
+## 一、怎么用（从最省事到最灵活）
 
-### 方式 1：双击 `activate.bat`（最省事）
+### 方式 1：双击 `运行示例.bat`（推荐，什么都不用记）
 
-会打开一个命令行窗口并进入虚拟环境，然后可以：
+双击后会弹出命令行窗口，自动激活环境、跑完脚本、显示结果，最后停住让你看清楚。
+图和数据会生成在同一个文件夹里。
+
+### 方式 2：双击 `activate.bat`
+
+只激活环境，不跑东西。窗口里可以自己敲：
 
 ```bash
-python shanghai_index.py      # 跑示例
-jupyter lab                   # 打开交互式笔记本
-deactivate                    # 退出虚拟环境
+python 任意脚本名.py
+jupyter lab
+deactivate
 ```
 
 ### 方式 2：手动激活（推荐记住，通用）
@@ -158,29 +163,44 @@ python scripts/check_env.py
 
 | 路径 | 说明 |
 |---|---|
+| `运行示例.bat` | **双击**跑上证指数示例，不用敲命令 |
+| `一键备份.bat` | **双击**把改动提交并上传到 GitHub |
 | `.venv\` | 虚拟环境本体，别手动改里面的文件，也**不进仓库** |
 | `_logs\` | 搭建过程的安装日志。里面有个 `_broken_pandas_partial_可整体删除\` 是失败安装的残留备份，**可以直接删掉**，能省 100MB+ |
 | `skills\win-python-data-env\` | 这次搭环境沉淀下来的可复用技能（给 AI 看的操作卡），换电脑时照着它走 |
 | `SESSION-SUMMARY-2026-09-18.md` | 本次会话的完整记录：做了什么、踩了哪些坑、怎么解决的 |
 | `输出\` | 后续问卷分析生成的报告（xlsx / html / docx） |
 
-## 九、Git 与 GitHub
+## 九、备份到 GitHub（双击就行）
 
-本机已装 `git 2.55.0`。仓库用**本地配置**（不动全局），身份：
+改完代码、跑出新图之后，双击 **`一键备份.bat`**。它会自动完成三件事：
+
+1. 检查有哪些改动
+2. 记录下来（提交）
+3. 上传到 GitHub
+
+全程不需要输入任何东西。没有改动时会提示「不需要备份」，不会产生空记录。
+
+备份地址：https://github.com/fei212304-hue/stats-lab
+
+### 它背后的三条命令
+
+看懂这三行，你就理解了所有代码仓库在做什么：
 
 ```bash
-git config user.name  "fei212304-hue"
-git config user.email "fei212304-hue@users.noreply.github.com"
+git status      # 照镜子：现在改了什么（只读，不改变任何东西）
+git add -A      # 把改动放进待提交的篮子
+git commit -m "说明这次改了什么"   # 正式记一笔，产生一个存档点
+git push        # 把存档点送到 GitHub
 ```
 
-日常三个命令：
+`一键备份.bat` 就是把这四步打包成一次点击。**这只影响"备份"，不影响你正常使用**——
+每天跑脚本、画图、改代码，都不需要碰这些命令。
 
-```bash
-git status              # 看改了什么
-git add -A && git commit -m "说明这次改了什么"
-git push                # 推到 GitHub
-```
+### 两个细节
 
-注意 `user.email` 用的是 GitHub 提供的 `users.noreply.github.com` 地址，
-**不是真实邮箱**——这样提交记录里不会泄露你的私人邮箱。
+- `user.email` 用的是 GitHub 的 `users.noreply.github.com` 地址，不是真实邮箱，
+  这样提交记录里不会泄露你的私人邮箱
+- 登录凭据由 Windows 凭据管理器保存（`git credential.helper=manager`），
+  所以推送时不会反复让你输密码。凭据失效时 git 会自己弹登录窗口，登一次就好
 
