@@ -18,4 +18,4 @@ echo   图和数据已经生成在这个文件夹里：
 echo     shanghai_index.png
 echo     shanghai_index.csv
 echo.
-pause
+if /i not "%1"=="auto" pause
