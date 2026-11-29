@@ -8,6 +8,8 @@ env/
 _logs/
 _broken/
 *.log
+# 下划线开头的临时文件（_run.txt / _check.txt 这类排查用的中转文件）
+_*.txt
 
 # ===== Python 缓存 =====
 __pycache__/
