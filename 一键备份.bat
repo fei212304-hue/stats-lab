@@ -28,7 +28,7 @@ git commit -q -m "自动备份 %STAMP%"
 if errorlevel 1 goto fail
 
 echo    正在上传...
-git push -q
+git push -q origin main
 if errorlevel 1 goto fail
 
 echo.
