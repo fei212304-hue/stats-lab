@@ -171,14 +171,18 @@ D:\python\python.exe -m venv .venv
 
 ---
 
+> 说明：本文档写于 2026-09-18。2026-12-04 仓库做过一次结构调整——业务脚本移入 `scripts/`、
+> 数据移入 `data/`、文档移入 `docs/`，并统一改成命令行参数。下面的路径描述是当时的原貌，
+> 最新结构请看根目录的 [README](../README.md)。
+
 ## 九、本仓库的实际内容说明
 
-本仓库根目录除本次会话的产出外，还有 **后续几次会话** 新增的脚本，
+本仓库除本次会话的产出外，还有 **后续几次会话** 新增的脚本，
 不属于 2026-09-18 这次会话，列在此处以免混淆：
 
-- `clean_taobao.py`、`淘宝用户行为_清洗后.csv`
-- `q_survey_stats.py`、`q_survey_quality.py`、`q_survey_extra.py`、`build_survey_report.py`
-- `q_relval.py`、`build_relval_report.py`、`build_relval_tables.py`
+- `scripts/clean_taobao.py`、`data/淘宝用户行为数据（数据清洗练习）_清洗后.csv`
+- `scripts/q_survey_stats.py`、`scripts/q_survey_quality.py`、`scripts/q_survey_extra.py`、`scripts/build_survey_report.py`
+- `scripts/q_relval.py`、`scripts/build_relval_report.py`、`scripts/build_relval_tables.py`
 - `输出/`（问卷信效度、描述统计等交付物）
 
 本次会话（2026-09-18）的产出仅限：
