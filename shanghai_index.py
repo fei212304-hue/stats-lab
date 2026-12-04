@@ -3,7 +3,8 @@
 上证指数日度数据获取 + 折线图绘制
 
 用法：
-    D:\\workbuddy\\stats-lab\\.venv\\Scripts\\python.exe shanghai_index.py
+    python shanghai_index.py
+    （或直接用 .venv\Scripts\python.exe shanghai_index.py）
 
 输出：
     shanghai_index.csv   最近 N 个交易日的日度数据

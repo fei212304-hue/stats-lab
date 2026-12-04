@@ -119,5 +119,5 @@ wcwidth==0.8.3
 webcolors==25.10.0
 webencodings==0.6.1
 websocket-client==1.9.2
-wrapt==2.6.0.dev1
+wrapt==2.5.2
 xlrd==2.0.2

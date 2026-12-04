@@ -1,17 +1,39 @@
 # -*- coding: utf-8 -*-
 """生成简洁版信度效度报告（HTML + XLSX）"""
+import argparse
 import json
 import os
 import sys
 from datetime import datetime
+from pathlib import Path
 
 import pandas as pd
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-R = json.load(open(r"C:\temp\reliability.json", encoding="utf-8"))
-OUTDIR = r"D:\workbuddy\stats-lab\输出"
-os.makedirs(OUTDIR, exist_ok=True)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def parse_args():
+    p = argparse.ArgumentParser(
+        description="把信效度 JSON 生成简洁版报告（HTML + XLSX）",
+        epilog="示例：python scripts/build_relval_report.py 输出/问卷_信效度.json",
+    )
+    p.add_argument("src", type=Path, help="q_relval.py 生成的信效度 JSON")
+    p.add_argument("-o", "--outdir", type=Path, default=PROJECT_ROOT / "输出",
+                   help="输出目录（默认：输出/）")
+    return p.parse_args()
+
+
+args = parse_args()
+SRC = args.src
+OUTDIR = args.outdir
+
+if not SRC.exists():
+    raise SystemExit(f"找不到输入文件：{SRC}\n请先运行 q_relval.py 生成信效度 JSON")
+OUTDIR.mkdir(parents=True, exist_ok=True)
+
+R = json.load(open(SRC, encoding="utf-8"))
 HTML = os.path.join(OUTDIR, "问卷信效度分析.html")
 XLSX = os.path.join(OUTDIR, "问卷信效度分析表.xlsx")
 

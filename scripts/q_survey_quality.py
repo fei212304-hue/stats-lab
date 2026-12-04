@@ -1,13 +1,29 @@
 # -*- coding: utf-8 -*-
 """数据质量深查：题间相关结构、分布雷同性、作答模式"""
+import argparse
 import re
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 sys.stdout.reconfigure(encoding="utf-8")
-SRC = r"C:\Users\菲\OneDrive\Desktop\399019101_按序号_文化根脉与两岸文化认同调查问卷_105_105.xlsx"
+
+
+def parse_args():
+    p = argparse.ArgumentParser(
+        description="问卷数据质量深查：题间相关、分布雷同、作答模式、开放题与时长",
+        epilog="示例：python scripts/q_survey_quality.py 问卷.xlsx",
+    )
+    p.add_argument("src", type=Path, help="问卷 Excel 文件路径（.xlsx）")
+    return p.parse_args()
+
+
+args = parse_args()
+SRC = args.src
+if not SRC.exists():
+    raise SystemExit(f"找不到输入文件：{SRC}\n请确认路径，或先运行 python scripts/q_survey_quality.py --help 查看用法")
 df = pd.read_excel(SRC)
 
 sc = [c for c in df.columns if re.match(r"^(CA|CI|DA|TI|HI|DS)\d", str(c))]

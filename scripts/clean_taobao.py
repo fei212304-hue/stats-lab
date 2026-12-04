@@ -10,10 +10,32 @@
   2. 核心字段 price 缺失 → 删行；其余缺失 → 填补（数值用中位数、分类填「未知」）
   3. 引号内逗号导致的字段错位 → 用标准 CSV 解析器在读取阶段自动修复
 """
+import argparse
+from pathlib import Path
+
 import pandas as pd
 
-SRC = r"D:\大数据统计\03_第3章_描述统计与清洗 - 副本\教学数据\淘宝用户行为数据（数据清洗练习）.csv"
-OUT = r"D:\workbuddy\stats-lab\淘宝用户行为_清洗后.csv"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def parse_args():
+    p = argparse.ArgumentParser(
+        description="淘宝用户行为数据清洗：去重、修错位、剔非法值、删孤立价格档",
+        epilog="示例：python scripts/clean_taobao.py 原始数据.csv",
+    )
+    p.add_argument("src", type=Path, help="原始 CSV 文件路径")
+    p.add_argument("-o", "--out", type=Path, default=None,
+                   help="输出 CSV 路径（默认：data/<原文件名>_清洗后.csv）")
+    return p.parse_args()
+
+
+args = parse_args()
+SRC = args.src
+OUT = args.out or (PROJECT_ROOT / "data" / f"{SRC.stem}_清洗后.csv")
+
+if not SRC.exists():
+    raise SystemExit(f"找不到输入文件：{SRC}\n请确认路径，或先运行 python scripts/clean_taobao.py --help 查看用法")
+OUT.parent.mkdir(parents=True, exist_ok=True)
 
 log = []          # 清洗报告：每步记一行
 def step(msg):

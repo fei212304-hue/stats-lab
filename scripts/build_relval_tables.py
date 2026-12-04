@@ -2,8 +2,10 @@
 """把信效度结果整理成标准学术三线表：Word(.docx) + 浏览器预览(.html)
 三线表规范：只有顶线(粗)、表头线(细)、底线(粗) 三条横线，无竖线。
 """
+import argparse
 import json
 import sys
+from pathlib import Path
 
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -14,10 +16,31 @@ from docx.shared import Pt, Cm, RGBColor
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-D = json.load(open(r"C:\temp\reliability.json", encoding="utf-8"))
-OUTDIR = r"D:\workbuddy\stats-lab\输出"
-DOCX = OUTDIR + r"\问卷信效度三线表.docx"
-HTML = OUTDIR + r"\问卷信效度三线表.html"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def parse_args():
+    p = argparse.ArgumentParser(
+        description="把信效度 JSON 整理成学术三线表（Word + HTML）",
+        epilog="示例：python scripts/build_relval_tables.py 输出/问卷_信效度.json",
+    )
+    p.add_argument("src", type=Path, help="q_relval.py 生成的信效度 JSON")
+    p.add_argument("-o", "--outdir", type=Path, default=PROJECT_ROOT / "输出",
+                   help="输出目录（默认：输出/）")
+    return p.parse_args()
+
+
+args = parse_args()
+SRC = args.src
+OUTDIR = args.outdir
+DOCX = OUTDIR / "问卷信效度三线表.docx"
+HTML = OUTDIR / "问卷信效度三线表.html"
+
+if not SRC.exists():
+    raise SystemExit(f"找不到输入文件：{SRC}\n请先运行 q_relval.py 生成信效度 JSON")
+OUTDIR.mkdir(parents=True, exist_ok=True)
+
+D = json.load(open(SRC, encoding="utf-8"))
 
 NITEM = {"认知水平": 2, "文化认同": 4, "数字技术态度": 3,
          "旅游意向": 2, "参与意向": 2, "发展支持": 3}

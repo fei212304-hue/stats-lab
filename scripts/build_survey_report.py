@@ -4,19 +4,40 @@
   1. 问卷描述统计报告.html（自包含，可打印）
   2. 问卷描述统计表.xlsx（多工作表汇总，供作业附录）
 """
+import argparse
 import os
 import re
 import sys
 from datetime import datetime
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-SRC = r"C:\Users\菲\OneDrive\Desktop\399019101_按序号_文化根脉与两岸文化认同调查问卷_105_105.xlsx"
-OUTDIR = r"D:\workbuddy\stats-lab\输出"
-os.makedirs(OUTDIR, exist_ok=True)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def parse_args():
+    p = argparse.ArgumentParser(
+        description="生成问卷描述统计报告（HTML + XLSX）",
+        epilog="示例：python scripts/build_survey_report.py 问卷.xlsx",
+    )
+    p.add_argument("src", type=Path, help="问卷 Excel 文件路径（.xlsx）")
+    p.add_argument("-o", "--outdir", type=Path, default=PROJECT_ROOT / "输出",
+                   help="输出目录（默认：输出/）")
+    return p.parse_args()
+
+
+args = parse_args()
+SRC = args.src
+OUTDIR = args.outdir
+
+if not SRC.exists():
+    raise SystemExit(f"找不到输入文件：{SRC}\n请确认路径，或先运行 python scripts/build_survey_report.py --help 查看用法")
+OUTDIR.mkdir(parents=True, exist_ok=True)
+
 HTML_PATH = os.path.join(OUTDIR, "问卷描述统计报告.html")
 XLSX_PATH = os.path.join(OUTDIR, "问卷描述统计表.xlsx")
 

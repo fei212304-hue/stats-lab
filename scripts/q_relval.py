@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """问卷信度与效度分析：Cronbach α / 分半信度 / 题总相关 / KMO / Bartlett / EFA / AVE-CR"""
+import argparse
 import json
 import re
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -10,8 +12,28 @@ from scipy.stats import chi2
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-SRC = r"C:\Users\菲\OneDrive\Desktop\399019101_按序号_文化根脉与两岸文化认同调查问卷_105_105.xlsx"
-OUT = r"C:\temp\reliability.json"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def parse_args():
+    p = argparse.ArgumentParser(
+        description="问卷信度与效度：Cronbach α、分半信度、题总相关、KMO、Bartlett、EFA、AVE-CR",
+        epilog="示例：python scripts/q_relval.py 问卷.xlsx",
+    )
+    p.add_argument("src", type=Path, help="问卷 Excel 文件路径（.xlsx）")
+    p.add_argument("-o", "--out", type=Path, default=None,
+                   help="输出 JSON 路径（默认：输出/<原文件名>_信效度.json）")
+    return p.parse_args()
+
+
+args = parse_args()
+SRC = args.src
+OUT = args.out or (PROJECT_ROOT / "输出" / f"{SRC.stem}_信效度.json")
+
+if not SRC.exists():
+    raise SystemExit(f"找不到输入文件：{SRC}\n请确认路径，或先运行 python scripts/q_relval.py --help 查看用法")
+OUT.parent.mkdir(parents=True, exist_ok=True)
+
 df = pd.read_excel(SRC)
 CODE = [re.match(r"^[A-Z]{2}\d+", str(c)).group(0) for c in df.columns
         if re.match(r"^(CA|CI|DA|TI|HI|DS)\d", str(c))]

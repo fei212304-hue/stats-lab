@@ -29,7 +29,9 @@ __pycache__/
 Thumbs.db
 desktop.ini
 
-# ===== 临时输出 =====
-# 图表和 CSV 是脚本产物，可随时重新生成；如想保留版本历史可注释掉下面两行
-# *.png
-# *.csv
+# ===== 示例脚本的生成物 =====
+# 每次运行都会变，重新跑一次就有；展示用的图另存在 docs/images/ 并已入库
+/shanghai_index.png
+/shanghai_index.csv
+/index_compare.png
+/index_compare.csv

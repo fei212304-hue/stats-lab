@@ -2,17 +2,38 @@
 """文化根脉与两岸文化认同调查问卷 —— 描述统计分析
 输出：结构化统计结果（JSON）+ 控制台可读摘要
 """
+import argparse
 import json
 import re
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-SRC = r"C:\Users\菲\OneDrive\Desktop\399019101_按序号_文化根脉与两岸文化认同调查问卷_105_105.xlsx"
-OUT = r"C:\temp\survey_stats.json"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def parse_args():
+    p = argparse.ArgumentParser(
+        description="问卷描述统计：样本结构、单选频数、多选分布、量表均值与维度相关",
+        epilog="示例：python scripts/q_survey_stats.py 问卷.xlsx",
+    )
+    p.add_argument("src", type=Path, help="问卷 Excel 文件路径（.xlsx）")
+    p.add_argument("-o", "--out", type=Path, default=None,
+                   help="输出 JSON 路径（默认：输出/<原文件名>_描述统计.json）")
+    return p.parse_args()
+
+
+args = parse_args()
+SRC = args.src
+OUT = args.out or (PROJECT_ROOT / "输出" / f"{SRC.stem}_描述统计.json")
+
+if not SRC.exists():
+    raise SystemExit(f"找不到输入文件：{SRC}\n请确认路径，或先运行 python scripts/q_survey_stats.py --help 查看用法")
+OUT.parent.mkdir(parents=True, exist_ok=True)
 
 df = pd.read_excel(SRC)
 N = len(df)

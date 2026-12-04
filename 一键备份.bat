@@ -1,5 +1,6 @@
 @echo off
 chcp 65001 >nul
+setlocal enabledelayedexpansion
 title 一键备份到 GitHub
 cd /d "%~dp0"
 
@@ -23,8 +24,23 @@ echo    发现这些改动：
 echo.
 git diff --cached --name-status
 echo.
+
+set CHANGED=
+set N=0
+for /f "delims=" %%i in ('git diff --cached --name-only') do (
+    set /a N+=1
+    if !N! leq 3 (
+        if defined CHANGED (set "CHANGED=!CHANGED!、%%i") else (set "CHANGED=%%i")
+    )
+)
+if !N! gtr 3 set "CHANGED=!CHANGED! 等 !N! 个文件"
+
+set "MSG=自动备份 %STAMP%"
+if defined CHANGED set "MSG=自动备份 %STAMP% - %CHANGED%"
+if not "%~1"=="" if /i not "%~1"=="auto" set "MSG=%~1"
+
 echo    正在记录...
-git commit -q -m "自动备份 %STAMP%"
+git commit -q -m "%MSG%"
 if errorlevel 1 goto fail
 
 echo    正在上传...
